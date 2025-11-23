@@ -1,0 +1,32 @@
+# API Proxy Configuration
+# Define multiple proxy endpoints that forward requests to backend APIs
+
+proxies:
+  # Example proxy configuration
+  - name: "example-api"
+    description: "Example API proxy"
+    listen_port: 8001
+    target_url: "https://api.example.com"
+    routes:
+      - path: "/api/v1/*"
+        methods: ["GET", "POST", "PUT", "DELETE", "PATCH"]
+
+  # Add more proxy configurations as needed
+  # - name: "internal-service"
+  #   description: "Internal service proxy"
+  #   listen_port: 8002
+  #   target_url: "http://internal-api.local:3000"
+  #   routes:
+  #     - path: "/data/*"
+  #       methods: ["GET", "POST"]
+  #     - path: "/health"
+  #       methods: ["GET"]
+
+# Global settings
+settings:
+  # Timeout for backend requests in seconds
+  request_timeout: 30
+  # Enable request/response logging
+  enable_logging: true
+  # Log level: DEBUG, INFO, WARNING, ERROR
+  log_level: "INFO"
